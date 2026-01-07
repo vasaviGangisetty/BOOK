@@ -1,0 +1,280 @@
+/* === Base Reset & Fonts === */
+
+/* === Sell Page Background === */
+/* Add this for page background */
+.sell-page {
+  min-height: 100vh;
+   background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(250, 245, 240, 0.95));
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+
+/* Animated Gradient Background */
+.sell-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  
+  background: linear-gradient(135deg, #fdf8f4);
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  z-index: -2;
+  opacity: 0.9;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Radial Glow */
+.sell-page::after {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 120vw;
+  height: 120vh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(255, 240, 220, 0.3), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Floating Particles */
+@keyframes floatParticles {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+  50% { transform: translateY(-20px) rotate(180deg); opacity: 0.7; }
+  100% { transform: translateY(0) rotate(360deg); opacity: 0.5; }
+}
+
+.sell-page .particle {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background-color: rgba(166, 124, 82, 0.15);
+  border-radius: 50%;
+  animation: floatParticles 10s ease-in-out infinite;
+  z-index: -1;
+  top: calc(100vh * var(--y));
+  left: calc(100vw * var(--x));
+}
+
+/* === Sell Container === */
+.sell-container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 50px 45px;
+   background: url("https://images.pexels.com/photos/2310713/pexels-photo-2310713.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500")
+              center/cover no-repeat fixed;
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.12),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.6);
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sell-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* === Title === */
+.form-title {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 600;
+  color: #5a3e2b;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* === Form Layout === */
+.sell-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1 1 45%;
+  min-width: 300px;
+}
+
+.form-section h3 {
+  font-size: 20px;
+  color: #3d2b1f;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e0d8d0;
+  padding-bottom: 6px;
+}
+
+/* === Inputs === */
+.sell-form input,
+.sell-form textarea,
+.sell-form select {
+  padding: 14px 18px;
+  font-size: 16px;
+  border: 1.5px solid #ccc;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.sell-form input:focus,
+.sell-form textarea:focus,
+.sell-form select:focus {
+  border-color: #a67c52;
+  box-shadow: 0 0 12px rgba(166, 124, 82, 0.2);
+  outline: none;
+}
+
+.sell-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* === Upload Box === */
+.upload-box {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  padding: 50px 25px;
+  border: 2px dashed #a67c52;
+  border-radius: 16px;
+  background-color: #fdf8f4;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: pulseBorder 2.5s infinite;
+}
+
+.upload-box:hover {
+  box-shadow: 0 0 25px rgba(166, 124, 82, 0.35);
+  border-color: #8b5e3c;
+}
+
+@keyframes pulseBorder {
+  0% { border-color: #a67c52; }
+  50% { border-color: #8b5e3c; }
+  100% { border-color: #a67c52; }
+}
+
+.upload-box input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+  color: #a67c52;
+}
+
+.upload-box p {
+  font-size: 16px;
+  color: #5a3e2b;
+  margin-bottom: 6px;
+}
+
+.upload-box small {
+  font-size: 13px;
+  color: #888;
+}
+
+/* === Image Preview === */
+.preview-box img {
+  max-width: 100%;
+  border-radius: 14px;
+  margin-top: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.preview-box img:hover {
+  transform: scale(1.06);
+}
+
+/* === Error Text === */
+.error-text {
+  color: #d9534f;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* === Submit Button === */
+.submit-btn {
+  padding: 16px 28px;
+  font-size: 17px;
+  background: linear-gradient(to right, #8b5e3c, #a67c52);
+  color: #fff;
+  font-weight: 500;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+  width: 260px;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(to right, #a67c52, #8b5e3c);
+  transform: scale(1.06);
+}
+
+/* === Responsive === */
+@media (max-width: 1024px) {
+  .sell-form {
+    flex-direction: column;
+  }
+
+  .form-section {
+    flex: 1 1 100%;
+  }
+
+  .preview-box img {
+    max-width: 200px;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .sell-container {
+    margin: 30px 15px;
+    padding: 30px 20px;
+  }
+
+  .preview-box img {
+    max-width: 180px;
+  }
+}

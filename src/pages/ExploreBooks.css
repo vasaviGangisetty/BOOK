@@ -1,0 +1,110 @@
+/* Full-page layout */
+.explore-wrapper {
+  padding: 2rem;
+  background: linear-gradient(to bottom right, #fdfcfb, #e2d1c3);
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  width: 100%;
+}
+
+/* Title styling */
+.explore-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #333;
+  padding-left: 1rem;
+}
+
+/* Controls stretch full width */
+.explore-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+/* Inputs and dropdowns */
+.search-input,
+.dropdown {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  flex: 1;
+  min-width: 180px;
+}
+
+/* Book count */
+.book-count {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #444;
+  padding-left: 1rem;
+}
+
+/* Grid spans full width */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem 2rem;
+  width: 100%;
+}
+
+/* Book card styling */
+.book-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+}
+
+.book-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #eee;
+}
+
+.book-card h3 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1.1rem;
+  color: #222;
+}
+
+.book-card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0.2rem 0;
+}
+
+.genre {
+  font-style: italic;
+  color: #777;
+}
+
+.price {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.seller {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.rating {
+  font-size: 0.9rem;
+  color: #f39c12;
+}
+

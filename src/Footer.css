@@ -1,0 +1,99 @@
+/* Base reset and box model */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* Footer container */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 30px 20px;
+  background-color: #f8f8f8;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Shared section styling */
+.footer-section {
+  margin: 10px;
+  min-width: 150px;
+}
+
+/* Headings */
+.footer h3 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Lists */
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer li {
+  margin-bottom: 5px;
+}
+
+/* Links */
+.footer a {
+  text-decoration: none;
+  color: #333;
+}
+
+.footer a:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+/* App download image */
+.app-links img {
+  width: 150px;
+  margin-top: 10px;
+}
+
+/* Social icons */
+.social-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.social-icons img {
+  width: 30px;
+}
+
+/* Copyright section */
+.footer-section.copyright {
+  flex-basis: 100%;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section {
+    margin: 15px 0;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
